@@ -1,7 +1,7 @@
 const root = document.documentElement;
 const $ = selector => document.querySelector(selector);
 
-const model = $('.model');
+
 const menu = $('#navToggle');
 const langButton = $('#languageToggle');
 const themeButton = $('#themeToggle');
@@ -14,16 +14,6 @@ function preference(key, value) {
         return localStorage.getItem(key);
     } catch { return null; }
 }
-
-function labelModel() {
-    const labels = root.lang === 'ar' ? ['تجميع الطبقات','فصل الطبقات'] : ['Assemble layers','Separate layers'];
-    $('.model b').textContent = labels[Number(model.ariaPressed === 'true')];
-}
-
-model.onclick = () => {
-    model.ariaPressed = model.ariaPressed !== 'true';
-    labelModel();
-};
 
 function setLanguage(lang) {
     const arabic = lang === 'ar';
@@ -40,7 +30,7 @@ function setLanguage(lang) {
     themeButton.ariaLabel = arabic ? 'تبديل المظهر' : 'Toggle theme';
     menu.ariaLabel = arabic ? 'القائمة' : 'Menu';
     $('#backToTop').ariaLabel = arabic ? 'العودة للأعلى' : 'Back to top';
-    labelModel();
+    landscape.update();
 }
 langButton.onclick = () => {
     setLanguage(root.lang === 'ar' ? 'en' : 'ar');
@@ -49,7 +39,7 @@ langButton.onclick = () => {
 function setTheme(dark) {
     root.dataset.theme = dark ? 'dark' : 'light';
     $('#themeToggle i').className = dark ? 'fas fa-sun' : 'fas fa-moon';
-    $('meta[name=theme-color]').content = dark ? '#171819' : '#f8f8f4';
+    $('meta[name=theme-color]').content = dark ? '#100e21' : '#fff4ed';
 }
 themeButton.onclick = () => {
     setTheme(root.dataset.theme !== 'dark');
@@ -91,6 +81,45 @@ $('#current-year').textContent = new Date().getFullYear();
 document.querySelectorAll('[data-skill]').forEach(card => {
     card.querySelector('.skill-bar').style.width = card.dataset.skill + '%';
 });
-setTheme(preference('theme') === 'dark');
+setTheme(preference('theme') !== 'light');
 setLanguage(preference('preferred-language') === 'ar' ? 'ar' : 'en');
 updateNavigation();
+const audioButton = $('#audio');
+let audioContext, melody, beat = 0;
+function playNote() {
+    const notes = [50,57,64,69,66,64,57,61,47,54,61,66,69,66,61,54,43,50,57,62,66,62,57,50,45,52,59,64,61,59,52,57];
+    const t = audioContext.currentTime;
+    const tone = audioContext.createOscillator();
+    const volume = audioContext.createGain();
+    tone.frequency.value = 440 * 2 ** ((notes[beat++ % notes.length] - 69) / 12);
+    volume.gain.setValueAtTime(0,t);
+    volume.gain.linearRampToValueAtTime(.055,t+.08);
+    volume.gain.exponentialRampToValueAtTime(.0001,t+3);
+    tone.connect(volume).connect(audioContext.destination);
+    tone.start(t);
+    tone.stop(t+3);
+}
+audioButton.onclick = () => {
+    audioContext ??= new AudioContext();
+    if (melody) {
+        clearInterval(melody);
+        melody = null;
+        audioContext.suspend();
+    } else {
+        audioContext.resume();
+        playNote();
+        melody = setInterval(playNote, 480);
+    }
+    audioButton.ariaPressed = Boolean(melody);
+    $('#audio i').className = melody ? 'fas fa-volume-high' : 'fas fa-volume-xmark';
+};
+
+const filters = document.querySelectorAll('[data-filter]');
+filters.forEach(button => {
+    button.onclick = () => {
+        filters.forEach(item => item.ariaPressed = item === button);
+        document.querySelectorAll('.project-tech').forEach(tech => {
+            tech.closest('article').hidden = !tech.textContent.includes(button.dataset.filter);
+        });
+    };
+});

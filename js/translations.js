@@ -1,5 +1,6 @@
 const translations = {
     en: {
+        'all-projects': 'All projects',
         'page-title': 'Abdulaziz Almahdi — System Analyst & Full-Stack Developer',
         'name': 'Abdulaziz Almahdi',
 
@@ -102,6 +103,7 @@ const translations = {
         'footer-built': 'Designed & built with care'
     },
     ar: {
+        'all-projects': 'كل المشاريع',
         'page-title': 'عبدالعزيز المهدي — محلل نظم ومطور برمجيات',
         'name': 'عبدالعزيز المهدي',
 

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="light">
+<html lang="en" dir="ltr" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Abdulaziz Almahdi — System Analyst & Full-Stack Developer. Designing, building and shipping innovative software solutions.">
-    <meta name="theme-color" content="#f8f8f4">
+    <meta name="theme-color" content="#100e21">
     <meta property="og:title" content="Abdulaziz Almahdi — System Analyst & Full-Stack Developer">
     <meta property="og:description" content="Empowering businesses through innovative software solutions.">
     <meta property="og:type" content="website">
@@ -22,7 +22,7 @@
         <div class="container nav-container">
             <a class="navbar-brand" href="#home">
                 <img src="assets/mark.svg" width="50" alt="">
-                <span class="brand-text" data-i18n="name">Abdulaziz Almahdi</span>
+                <span class="brand-text" dir="ltr">almahdi<span>.dev</span></span>
             </a>
 
             <div class="nav-menu" id="navMenu">
@@ -44,6 +44,7 @@
 
     <main>
     <section id="home">
+        <canvas id="view" aria-hidden="true"></canvas>
         <div class="container hero">
             <div class="intro">
                 <div class="availability"><span data-i18n="hero-eyebrow">Available for new opportunities</span></div>
@@ -55,10 +56,6 @@
                     <a href="#contact" class="btn btn-ghost"><i class="fas fa-envelope"></i><span data-i18n="hero-contact">Contact Me</span></a>
                 </div>
             </div>
-            <button class="model" aria-pressed="false">
-                <svg viewBox="0 0 620 570" aria-hidden="true" id="stack"></svg>
-                <span><i class="fas fa-layer-group"></i> <b>Assemble layers</b></span>
-            </button>
             <div class="hero-foot">
                 <div class="links">
                     <a href="https://github.com/AbdulazizAlmahdi" aria-label="GitHub"><i class="fab fa-github"></i></a>
@@ -66,6 +63,12 @@
                     <a href="assets/pdf/CV.pdf" download><i class="fas fa-arrow-down"></i> <span data-i18n="cv">Download CV</span></a>
                 </div>
                 <a href="#about" class="scroll"><i class="fas fa-arrow-down"></i> <span data-i18n="hero-scroll">Scroll</span></a>
+                <div class="controls" dir="ltr">
+                    <button id="audio" aria-pressed="false"><i class="fas fa-volume-xmark"></i></button>
+                    <button id="previous"><i class="fas fa-chevron-left"></i></button>
+                    <span id="scene" aria-live="polite"></span>
+                    <button id="next"><i class="fas fa-chevron-right"></i></button>
+                </div>
                 <div class="local"><i class="fas fa-location-dot"></i> <span data-i18n="location">Sana'a, Yemen</span> <time dir="ltr"></time></div>
             </div>
         </div>
@@ -330,6 +333,13 @@
                 <p class="section-subtitle" data-i18n="projects-subtitle">A snapshot of systems I've designed, engineered and shipped.</p>
             </div>
 
+            <div class="filters">
+                <button aria-pressed="true" data-filter="" data-i18n="all-projects">All projects</button>
+                <button aria-pressed="false" data-filter="ASP.NET">ASP.NET</button>
+                <button aria-pressed="false" data-filter="Node.js">Node.js</button>
+                <button aria-pressed="false" data-filter="SQL">SQL</button>
+                <button aria-pressed="false" data-filter="JavaScript">JavaScript</button>
+            </div>
             <div class="projects-grid">
                 <!-- Review Management System -->
                 <article class="project-card">
@@ -487,7 +497,7 @@
 
     <!-- Scripts -->
     <script src="js/translations.js"></script>
-    <script src="js/stack.js"></script>
+    <script src="js/landscape.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>
