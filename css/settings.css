@@ -1,0 +1,72 @@
+[data-wall=orbit]{background-image:url(../assets/images/orbit.webp)}
+[data-wall=aurora]{background-image:radial-gradient(ellipse 85% 60% at 12% 0%,#001629 60%,#3bfff196 71%,transparent 82%),radial-gradient(ellipse 65% 100% at 99% 96%,#050a20 53%,#1e7567 66%,#63ffab 72%,transparent 86%),linear-gradient(140deg,#133645,#095466 48%,#11203b)}
+[data-wall=violet]{background-image:radial-gradient(ellipse 96% 70% at 65% 107%,#140a30 53%,#431bbb 68%,#c691ff 71%,transparent 72%),radial-gradient(ellipse 93% 103% at 103% 0%,#130526 40%,#501fb2 56%,#d773f5 57%,transparent 76%),linear-gradient(135deg,#080d2a,#3c1760,#fb86c3)}
+[data-wall=eclipse]{background-image:radial-gradient(circle at 69% 46%,#050615 0 26%,#ffd1a1 26.2%,#ff873e 26.6%,#cd3957aa 29%,transparent 42%),linear-gradient(154deg,#11091f,#501633 64%,#11051f)}
+[data-wall=matrix]{background-image:linear-gradient(#6adec714 1px,transparent 1px),linear-gradient(90deg,#6adec714 1px,transparent 1px),radial-gradient(ellipse at 65% 115%,#06614b,#051313 68%)}
+[data-wall=slate]{background-image:linear-gradient(130deg,#263952,#10151f 55%,#050914)}
+[data-wall=custom]{background-image:var(--custom)}
+#wallpaper,.wall-choice,.sample{background-position:center;background-size:cover}
+#wallpaper[data-wall=matrix]{background-size:40px 40px,40px 40px,cover}
+.wall-choice[data-wall=matrix],.sample[data-wall=matrix]{background-size:10px 10px,10px 10px,cover}
+.steel{background:linear-gradient(150deg,#c3d3ec,#41506a)}
+.steel i{filter:drop-shadow(0 2px 3px #203354ac)}
+#shortcuts{inset:54px 10px 98px;display:block;pointer-events:none;touch-action:none}
+#shortcuts button{pointer-events:auto;position:absolute;touch-action:none;-webkit-touch-callout:none;align-content:start;font-size:12px;padding:4px;width:90px;min-height:0;gap:5px}
+#shortcuts button.dragging{z-index:1;cursor:grabbing;opacity:.88;transform:scale(1.08);background:#95d3ff28;outline:1px solid #9ed5ff77;transition:none}
+#shortcuts .tile{width:var(--icon-size,46px);font-size:calc(var(--icon-size,46px)*.51)}
+#shortcuts .caption{line-height:1.5}
+#shortcuts button:focus-visible{background:#93aaff36}
+#settings{width:min(845px,95%);height:min(612px,96%)}
+.prefs{display:grid;grid-template-columns:192px minmax(0,1fr);min-height:100%}
+.prefs nav{background:#80a9ef0e;border-inline-end:1px solid var(--line);padding:24px 12px}
+.prefs h2{font-size:21px;padding:0 10px 20px}
+.prefs nav button{display:flex;align-items:center;gap:10px;width:100%;font-size:14px;padding:12px;border-radius:9px}
+.prefs nav i{width:18px}
+.prefs nav [aria-pressed=true]{background:#589dff30;color:var(--accent);font-weight:700}
+.prefs article{padding:24px;min-width:0}
+.prefs h3{font-size:24px;margin-bottom:18px}
+.prefs h4{margin:22px 0 9px;font-size:14px;color:var(--muted)}
+.sample{height:124px;display:grid;place-items:center;position:relative;border-radius:13px;box-shadow:inset 0 0 0 1px #ffffff20;overflow:hidden}
+.sample:before{content:"";position:absolute;top:0;width:100%;height:10px;background:#03082188}
+.sample:after{content:"";position:absolute;bottom:6px;width:110px;height:11px;border:3px solid #ffffff39;border-radius:5px;background:linear-gradient(90deg,#43cfff,#5750ef,#ff9525,#ec5583,#4cd4cc,#414655)}
+.sample div{font-size:13px;font-weight:700;display:grid;place-items:center;width:140px;height:73px;border-radius:7px;border:1px solid var(--line);background:var(--glass);box-shadow:0 10px 20px #0007}
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.wall-choice{border-radius:9px;height:58px;position:relative;box-shadow:inset 0 0 0 1px #ffffff28}
+.wall-choice[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:2px}
+.wall-choice[aria-pressed=true]:after{content:"✓";position:absolute;inset-inline-end:6px;bottom:6px;border-radius:50%;background:#fff;color:#05326e;width:18px;font:bold 12px/18px Arial}
+.setting{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;background:var(--panel);border-bottom:1px solid var(--line);font-size:14px}
+.setting:first-child{border-radius:10px 10px 0 0}
+.setting:last-child{border-radius:0 0 10px 10px;border:0}
+.setting input[type=checkbox]{appearance:none;flex:none;width:40px;height:23px;border-radius:20px;background:#708198;cursor:pointer;position:relative}
+.setting input[type=checkbox]:before{content:"";position:absolute;height:17px;width:17px;border-radius:50%;background:white;inset-inline-start:3px;top:3px;transition:inset-inline-start .16s}
+.setting input:checked{background:#2478ed}
+.setting input:checked:before{inset-inline-start:20px}
+.setting select,.small-btn{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:7px;font:inherit;padding:6px 10px;cursor:pointer;max-width:100%}
+.small-btn{font-size:13px;display:inline-flex;gap:8px;align-items:center}
+.small-btn:hover{border-color:var(--accent)}
+.prefs p{font-size:13px;margin:14px 0;line-height:1.7}
+.prefs input[type=range]{width:46%;accent-color:var(--accent)}
+#testSound{margin-top:16px}
+#context{position:fixed;z-index:30;width:min(244px,96vw);max-height:95dvh;overflow:auto;padding:6px;color:var(--ink);background:var(--glass);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 50px #0007;backdrop-filter:blur(30px);animation:launch .13s ease-out}
+#context button{padding:9px 10px;width:100%;display:flex;align-items:center;gap:12px;font-size:14px;border-radius:7px;text-align:start}
+#context i{width:16px;text-align:center;color:var(--accent)}
+#context button:is(:hover,:focus-visible){background:#5d98ff36;color:inherit;outline:none}
+#context hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
+body.still *,body.still *:before,body.still *:after{animation:none!important;transition:none!important}
+@container(max-width:650px){
+ .prefs{display:block}
+ .prefs nav{display:flex;justify-content:space-around;gap:4px;padding:9px 5px;position:sticky;top:0;background:var(--panel);z-index:1}
+ .prefs nav button{flex-direction:column;gap:2px;justify-content:center;padding:8px 4px;font-size:12px}
+ .prefs h2{display:none}
+ .prefs article{padding:15px}
+ .setting{padding:12px 9px;font-size:13px;flex-wrap:wrap}
+}
+@media(max-width:740px){
+ #dock{gap:1.1vw;padding-inline:7px}
+ #dock .tile{width:min(9vw,44px)}
+ #shortcuts{inset:50px 5px 80px}
+ #shortcuts button{width:86px}
+}
+@media(max-width:400px){#soundTray{display:none}}
+@media(max-height:470px){#shortcuts{bottom:70px}#shortcuts .tile{width:30px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){#context{animation:none}}
