@@ -13,10 +13,10 @@ const translations = {
 
         'hero-eyebrow': 'Available for new opportunities',
         'hero-title': 'Abdulaziz Almahdi',
-        'hero-description': 'Empowering businesses through innovative software solutions — from analysis to deployment.',
+        'hero-description': 'I turn complex business requirements into clear, reliable software, from the first diagram to deployment.',
         'hero-portfolio': 'View My Work',
         'hero-contact': 'Contact Me',
-        'hero-scroll': 'Scroll',
+        'hero-scroll': 'Scroll to explore',
 
         'about-eyebrow': 'Introduction',
         'about-title': 'About Me',
@@ -115,10 +115,10 @@ const translations = {
 
         'hero-eyebrow': 'متاح لفرص جديدة',
         'hero-title': 'عبدالعزيز المهدي',
-        'hero-description': 'تمكين الأعمال من خلال حلول برمجية مبتكرة — من التحليل حتى النشر.',
+        'hero-description': 'أحوّل متطلبات العمل المعقّدة إلى أنظمة سهلة الاستخدام وموثوقة، من أول مخطط حتى الإطلاق.',
         'hero-portfolio': 'مشاهدة أعمالي',
         'hero-contact': 'تواصل معي',
-        'hero-scroll': 'انزل',
+        'hero-scroll': 'اكتشف المزيد',
 
         'about-eyebrow': 'مقدمة',
         'about-title': 'نبذة عني',

@@ -1,52 +1,29 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Abdulaziz Almahdi — System Analyst & Full-Stack Developer. Designing, building and shipping innovative software solutions.">
-    <meta name="theme-color" content="#0A0A0A">
+    <meta name="theme-color" content="#f8f8f4">
     <meta property="og:title" content="Abdulaziz Almahdi — System Analyst & Full-Stack Developer">
     <meta property="og:description" content="Empowering businesses through innovative software solutions.">
     <meta property="og:type" content="website">
     <title data-i18n="page-title">Abdulaziz Almahdi — System Analyst & Full-Stack Developer</title>
 
-    <!-- Favicon (inline SVG monogram) -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563EB'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.35em' font-family='Inter,Arial,sans-serif' font-weight='700' font-size='28' fill='white'%3EAA%3C/text%3E%3C/svg%3E">
-
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
-
-    <!-- AOS (use CDN, no local file needed) -->
-    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
-
+    <link rel="icon" href="assets/mark.svg">
+    <link rel="stylesheet" href="css/all.min.css">
     <!-- Site styles -->
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <!-- Scroll progress bar -->
-    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-
-    <!-- Custom cursor glow (desktop only) -->
-    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
-
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
         <div class="container nav-container">
             <a class="navbar-brand" href="#home">
-                <span class="brand-mark">AA</span>
+                <img src="assets/mark.svg" width="50" alt="">
                 <span class="brand-text" data-i18n="name">Abdulaziz Almahdi</span>
             </a>
-
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
-                <span></span><span></span><span></span>
-            </button>
 
             <div class="nav-menu" id="navMenu">
                 <ul class="nav-list">
@@ -56,69 +33,54 @@
                     <li><a class="nav-link" href="#projects" data-i18n="nav-portfolio">Projects</a></li>
                     <li><a class="nav-link" href="#contact" data-i18n="nav-contact">Contact</a></li>
                 </ul>
-                <div class="nav-actions">
-                    <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
-                        <i class="fas fa-sun icon-sun"></i>
-                        <i class="fas fa-moon icon-moon"></i>
-                    </button>
-                    <button class="icon-btn lang-toggle" id="languageToggle" aria-label="Switch language" title="Switch language (Alt+L)">
-                        <span id="languageToggleText" data-i18n="language-toggle">ع</span>
-                    </button>
-                </div>
+            </div>
+            <div class="nav-actions">
+                <button id="languageToggle" aria-label="العربية"><i class="fas fa-globe"></i> <span>العربية</span></button>
+                <button id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+                <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-controls="navMenu" aria-expanded="false"><i class="fas fa-bars"></i></button>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-bg" aria-hidden="true">
-            <div class="orb orb-1"></div>
-            <div class="orb orb-2"></div>
-            <div class="orb orb-3"></div>
-            <div class="grid-overlay"></div>
-        </div>
-
-        <div class="container hero-content">
-            <div class="hero-eyebrow" data-aos="fade-up">
-                <span class="status-dot"></span>
-                <span data-i18n="hero-eyebrow">Available for new opportunities</span>
+    <main>
+    <section id="home">
+        <div class="container hero">
+            <div class="intro">
+                <div class="availability"><span data-i18n="hero-eyebrow">Available for new opportunities</span></div>
+                <h1><span>Abdulaziz</span> <span>Almahdi</span></h1>
+                <h2 data-i18n="about-subtitle">System Analyst &amp; Full-Stack Developer</h2>
+                <p data-i18n="hero-description">I turn complex business requirements into clear, reliable software, from the first diagram to deployment.</p>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn btn-primary"><span data-i18n="hero-portfolio">View My Work</span><i class="fas fa-arrow-right"></i></a>
+                    <a href="#contact" class="btn btn-ghost"><i class="fas fa-envelope"></i><span data-i18n="hero-contact">Contact Me</span></a>
+                </div>
             </div>
-            <h1 class="hero-title" data-aos="fade-up" data-aos-delay="100">
-                <span data-i18n="hero-title">Abdulaziz Almahdi</span>
-            </h1>
-            <div class="typed-wrap" data-aos="fade-up" data-aos-delay="200">
-                <h2 class="hero-typed typed-text"></h2>
+            <button class="model" aria-pressed="false">
+                <svg viewBox="0 0 620 570" aria-hidden="true" id="stack"></svg>
+                <span><i class="fas fa-layer-group"></i> <b>Assemble layers</b></span>
+            </button>
+            <div class="hero-foot">
+                <div class="links">
+                    <a href="https://github.com/AbdulazizAlmahdi" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/abdulaziz-almahdi" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="assets/pdf/CV.pdf" download><i class="fas fa-arrow-down"></i> <span data-i18n="cv">Download CV</span></a>
+                </div>
+                <a href="#about" class="scroll"><i class="fas fa-arrow-down"></i> <span data-i18n="hero-scroll">Scroll</span></a>
+                <div class="local"><i class="fas fa-location-dot"></i> <span data-i18n="location">Sana'a, Yemen</span> <time dir="ltr"></time></div>
             </div>
-            <p class="hero-description" data-aos="fade-up" data-aos-delay="300" data-i18n="hero-description">
-                Empowering Businesses Through Innovative Software Solutions
-            </p>
-            <div class="hero-actions" data-aos="fade-up" data-aos-delay="400">
-                <a href="#projects" class="btn btn-primary">
-                    <i class="fas fa-arrow-right btn-icon-dir"></i>
-                    <span data-i18n="hero-portfolio">View My Work</span>
-                </a>
-                <a href="#contact" class="btn btn-ghost">
-                    <span data-i18n="hero-contact">Contact Me</span>
-                </a>
-            </div>
-
-            <a href="#about" class="scroll-indicator" data-aos="fade-up" data-aos-delay="600" aria-label="Scroll to about">
-                <span class="scroll-text" data-i18n="hero-scroll">Scroll</span>
-                <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
-            </a>
         </div>
     </section>
 
     <!-- About Section -->
     <section id="about" class="section about-section">
         <div class="container">
-            <div class="section-head" data-aos="fade-up">
+            <div class="section-head">
                 <span class="section-eyebrow"><span class="num">01</span> <span data-i18n="about-eyebrow">Introduction</span></span>
                 <h2 class="section-title" data-i18n="about-title">About Me</h2>
             </div>
 
             <div class="about-grid">
-                <div class="about-visual" data-aos="fade-right">
+                <div class="about-visual">
                     <div class="avatar-card">
                         <div class="avatar-glow"></div>
                         <div class="avatar-ring"></div>
@@ -139,13 +101,10 @@
                         <a href="https://github.com/AbdulazizAlmahdi" target="_blank" rel="noopener" class="social-pill" aria-label="GitHub">
                             <i class="fab fa-github"></i>
                         </a>
-                        <a href="#" target="_blank" rel="noopener" class="social-pill" aria-label="Twitter">
-                            <i class="fab fa-x-twitter"></i>
-                        </a>
                     </div>
                 </div>
 
-                <div class="about-body" data-aos="fade-left">
+                <div class="about-body">
                     <h3 class="about-heading" data-i18n="about-subtitle">System Analyst & Full-Stack Developer</h3>
                     <p class="about-text lead" data-i18n="about-description">
                         A dedicated system analyst with experience in designing, developing, and implementing innovative software solutions using advanced frameworks and technologies.
@@ -153,15 +112,15 @@
 
                     <div class="stats-row">
                         <div class="stat">
-                            <span class="stat-num" data-count="6">0</span><span class="stat-plus">+</span>
+                            <span class="stat-num">6</span><span class="stat-plus">+</span>
                             <span class="stat-label" data-i18n="stat-years">Years Experience</span>
                         </div>
                         <div class="stat">
-                            <span class="stat-num" data-count="25">0</span><span class="stat-plus">+</span>
+                            <span class="stat-num">25</span><span class="stat-plus">+</span>
                             <span class="stat-label" data-i18n="stat-projects">Projects Delivered</span>
                         </div>
                         <div class="stat">
-                            <span class="stat-num" data-count="12">0</span><span class="stat-plus">+</span>
+                            <span class="stat-num">12</span><span class="stat-plus">+</span>
                             <span class="stat-label" data-i18n="stat-tech">Technologies</span>
                         </div>
                     </div>
@@ -184,14 +143,14 @@
     <!-- Skills Section -->
     <section id="skills" class="section skills-section">
         <div class="container">
-            <div class="section-head" data-aos="fade-up">
+            <div class="section-head">
                 <span class="section-eyebrow"><span class="num">02</span> <span data-i18n="skills-eyebrow">Capabilities</span></span>
                 <h2 class="section-title" data-i18n="skills-title">Skills</h2>
                 <p class="section-subtitle" data-i18n="skills-subtitle">A multi-layered toolkit spanning analysis, architecture, engineering and delivery.</p>
             </div>
 
             <!-- Programming Languages -->
-            <div class="skill-block" data-aos="fade-up">
+            <div class="skill-block">
                 <div class="skill-block-head">
                     <span class="skill-block-num">01</span>
                     <h3 data-i18n="skills-programming">Programming Languages</h3>
@@ -199,7 +158,7 @@
                 <div class="skill-grid">
                     <div class="skill-card-pro" data-skill="92">
                         <div class="skill-top">
-                            <i class="devicon-csharp-plain colored"></i>
+
                             <span class="skill-name" data-i18n="skill-csharp">C#</span>
                         </div>
                         <div class="skill-meter"><div class="skill-bar"></div></div>
@@ -207,7 +166,7 @@
                     </div>
                     <div class="skill-card-pro" data-skill="85">
                         <div class="skill-top">
-                            <i class="devicon-php-plain colored"></i>
+
                             <span class="skill-name" data-i18n="skill-php">PHP</span>
                         </div>
                         <div class="skill-meter"><div class="skill-bar"></div></div>
@@ -215,7 +174,7 @@
                     </div>
                     <div class="skill-card-pro" data-skill="88">
                         <div class="skill-top">
-                            <i class="devicon-javascript-plain colored"></i>
+
                             <span class="skill-name" data-i18n="skill-javascript">JavaScript</span>
                         </div>
                         <div class="skill-meter"><div class="skill-bar"></div></div>
@@ -223,7 +182,7 @@
                     </div>
                     <div class="skill-card-pro" data-skill="92">
                         <div class="skill-top">
-                            <i class="devicon-mysql-plain colored"></i>
+
                             <span class="skill-name" data-i18n="skill-sql">SQL</span>
                         </div>
                         <div class="skill-meter"><div class="skill-bar"></div></div>
@@ -233,7 +192,7 @@
             </div>
 
             <!-- Databases -->
-            <div class="skill-block" data-aos="fade-up">
+            <div class="skill-block">
                 <div class="skill-block-head">
                     <span class="skill-block-num">02</span>
                     <h3 data-i18n="skills-databases">Databases</h3>
@@ -241,7 +200,7 @@
                 <div class="skill-grid">
                     <div class="skill-card-pro" data-skill="90">
                         <div class="skill-top">
-                            <i class="devicon-microsoftsqlserver-plain colored"></i>
+
                             <span class="skill-name" data-i18n="skill-sqlserver">SQL Server</span>
                         </div>
                         <div class="skill-meter"><div class="skill-bar"></div></div>
@@ -249,7 +208,7 @@
                     </div>
                     <div class="skill-card-pro" data-skill="85">
                         <div class="skill-top">
-                            <i class="devicon-mysql-plain colored"></i>
+
                             <span class="skill-name" data-i18n="skill-mysql">MySQL</span>
                         </div>
                         <div class="skill-meter"><div class="skill-bar"></div></div>
@@ -257,7 +216,7 @@
                     </div>
                     <div class="skill-card-pro" data-skill="80">
                         <div class="skill-top">
-                            <i class="devicon-postgresql-plain colored"></i>
+
                             <span class="skill-name" data-i18n="skill-postgresql">PostgreSQL</span>
                         </div>
                         <div class="skill-meter"><div class="skill-bar"></div></div>
@@ -265,7 +224,7 @@
                     </div>
                     <div class="skill-card-pro" data-skill="75">
                         <div class="skill-top">
-                            <i class="devicon-mongodb-plain colored"></i>
+
                             <span class="skill-name" data-i18n="skill-mongodb">MongoDB</span>
                         </div>
                         <div class="skill-meter"><div class="skill-bar"></div></div>
@@ -273,7 +232,7 @@
                     </div>
                     <div class="skill-card-pro" data-skill="78">
                         <div class="skill-top">
-                            <i class="devicon-oracle-original colored"></i>
+
                             <span class="skill-name" data-i18n="skill-oracle">Oracle</span>
                         </div>
                         <div class="skill-meter"><div class="skill-bar"></div></div>
@@ -283,7 +242,7 @@
             </div>
 
             <!-- Frameworks -->
-            <div class="skill-block" data-aos="fade-up">
+            <div class="skill-block">
                 <div class="skill-block-head">
                     <span class="skill-block-num">03</span>
                     <h3 data-i18n="skills-frameworks">Frameworks</h3>
@@ -291,7 +250,7 @@
                 <div class="skill-grid">
                     <div class="skill-card-pro" data-skill="88">
                         <div class="skill-top">
-                            <i class="devicon-dotnetcore-plain colored"></i>
+
                             <span class="skill-name" data-i18n="skill-aspnet">ASP.NET</span>
                         </div>
                         <div class="skill-meter"><div class="skill-bar"></div></div>
@@ -299,7 +258,7 @@
                     </div>
                     <div class="skill-card-pro" data-skill="82">
                         <div class="skill-top">
-                            <i class="devicon-nodejs-plain colored"></i>
+
                             <span class="skill-name" data-i18n="skill-nodejs">Node.js</span>
                         </div>
                         <div class="skill-meter"><div class="skill-bar"></div></div>
@@ -309,7 +268,7 @@
             </div>
 
             <!-- Software Engineering -->
-            <div class="skill-block" data-aos="fade-up">
+            <div class="skill-block">
                 <div class="skill-block-head">
                     <span class="skill-block-num">04</span>
                     <h3 data-i18n="skills-software-engineering">Software Engineering</h3>
@@ -335,7 +294,7 @@
             </div>
 
             <!-- Development -->
-            <div class="skill-block" data-aos="fade-up">
+            <div class="skill-block">
                 <div class="skill-block-head">
                     <span class="skill-block-num">05</span>
                     <h3 data-i18n="skills-development">General Development</h3>
@@ -365,7 +324,7 @@
     <!-- Projects Section -->
     <section id="projects" class="section projects-section">
         <div class="container">
-            <div class="section-head" data-aos="fade-up">
+            <div class="section-head">
                 <span class="section-eyebrow"><span class="num">03</span> <span data-i18n="projects-eyebrow">Selected Work</span></span>
                 <h2 class="section-title" data-i18n="projects-title">Projects</h2>
                 <p class="section-subtitle" data-i18n="projects-subtitle">A snapshot of systems I've designed, engineered and shipped.</p>
@@ -373,7 +332,7 @@
 
             <div class="projects-grid">
                 <!-- Review Management System -->
-                <article class="project-card" data-aos="fade-up" data-aos-delay="0">
+                <article class="project-card">
                     <div class="project-head">
                         <div class="project-icon"><i class="fas fa-comments"></i></div>
                         <span class="project-index">01</span>
@@ -384,7 +343,7 @@
                 </article>
 
                 <!-- Microservices Application -->
-                <article class="project-card" data-aos="fade-up" data-aos-delay="100">
+                <article class="project-card">
                     <div class="project-head">
                         <div class="project-icon"><i class="fas fa-microchip"></i></div>
                         <span class="project-index">02</span>
@@ -395,7 +354,7 @@
                 </article>
 
                 <!-- Portfolio Website -->
-                <article class="project-card" data-aos="fade-up" data-aos-delay="200">
+                <article class="project-card">
                     <div class="project-head">
                         <div class="project-icon"><i class="fas fa-laptop-code"></i></div>
                         <span class="project-index">03</span>
@@ -406,7 +365,7 @@
                 </article>
 
                 <!-- Data Management Application -->
-                <article class="project-card" data-aos="fade-up" data-aos-delay="0">
+                <article class="project-card">
                     <div class="project-head">
                         <div class="project-icon"><i class="fas fa-database"></i></div>
                         <span class="project-index">04</span>
@@ -417,7 +376,7 @@
                 </article>
 
                 <!-- Software Quality System -->
-                <article class="project-card" data-aos="fade-up" data-aos-delay="100">
+                <article class="project-card">
                     <div class="project-head">
                         <div class="project-icon"><i class="fas fa-check-circle"></i></div>
                         <span class="project-index">05</span>
@@ -428,7 +387,7 @@
                 </article>
 
                 <!-- CTA tile -->
-                <article class="project-card project-card-cta" data-aos="fade-up" data-aos-delay="200">
+                <article class="project-card project-card-cta">
                     <div class="cta-emoji">✦</div>
                     <h3 data-i18n="project-cta-title">Have a project in mind?</h3>
                     <p data-i18n="project-cta-desc">Let's architect something exceptional together.</p>
@@ -444,12 +403,12 @@
     <!-- Contact Section -->
     <section id="contact" class="section contact-section">
         <div class="container">
-            <div class="section-head" data-aos="fade-up">
+            <div class="section-head">
                 <span class="section-eyebrow"><span class="num">04</span> <span data-i18n="contact-eyebrow">Get In Touch</span></span>
                 <h2 class="section-title" data-i18n="contact-title">Contact Me</h2>
             </div>
 
-            <div class="contact-card" data-aos="fade-up">
+            <div class="contact-card">
                 <div class="contact-grid">
                     <div class="contact-left">
                         <h3 data-i18n="contact-connect">Let's Connect</h3>
@@ -467,7 +426,7 @@
                                 <span class="contact-ico"><i class="fas fa-phone"></i></span>
                                 <span>
                                     <small data-i18n="contact-phone-label">Phone</small>
-                                    +967 773 019 241
+                                    <bdi dir="ltr">+967 773 019 241</bdi>
                                 </span>
                             </a>
                             <div class="contact-item">
@@ -494,11 +453,6 @@
                                     <span>GitHub</span>
                                     <i class="fas fa-arrow-up-right-from-square ext-ico"></i>
                                 </a>
-                                <a href="#" target="_blank" rel="noopener" class="social-link-big">
-                                    <i class="fab fa-x-twitter"></i>
-                                    <span>Twitter / X</span>
-                                    <i class="fas fa-arrow-up-right-from-square ext-ico"></i>
-                                </a>
                             </div>
                         </div>
                     </div>
@@ -507,11 +461,12 @@
         </div>
     </section>
 
+    </main>
     <!-- Footer -->
     <footer class="footer">
         <div class="container footer-inner">
             <div class="footer-brand">
-                <span class="brand-mark sm">AA</span>
+                <img src="assets/mark.svg" width="50" alt="">
                 <span data-i18n="name">Abdulaziz Almahdi</span>
             </div>
             <p class="footer-copy">
@@ -531,9 +486,8 @@
     </button>
 
     <!-- Scripts -->
-    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
     <script src="js/translations.js"></script>
+    <script src="js/stack.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>
