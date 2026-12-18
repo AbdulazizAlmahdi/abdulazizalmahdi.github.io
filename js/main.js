@@ -2,12 +2,9 @@ const root = document.documentElement;
 const $ = selector => document.querySelector(selector);
 
 
-const menu = $('#navToggle');
+
 const langButton = $('#languageToggle');
 const themeButton = $('#themeToggle');
-const links = [...document.querySelectorAll('.nav-link')];
-const sections = links.map(link => $(link.hash));
-
 function preference(key, value) {
     try {
         if (value) localStorage.setItem(key, value);
@@ -28,9 +25,8 @@ function setLanguage(lang) {
     $('[data-i18n=cv]').textContent = arabic ? copy['about-resume'] : 'Download CV';
     $('#languageToggle span').textContent = langButton.ariaLabel = arabic ? 'English' : 'العربية';
     themeButton.ariaLabel = arabic ? 'تبديل المظهر' : 'Toggle theme';
-    menu.ariaLabel = arabic ? 'القائمة' : 'Menu';
-    $('#backToTop').ariaLabel = arabic ? 'العودة للأعلى' : 'Back to top';
-    landscape.update();
+    desktop.translate(arabic);
+    kernel.update();
 }
 langButton.onclick = () => {
     setLanguage(root.lang === 'ar' ? 'en' : 'ar');
@@ -39,80 +35,18 @@ langButton.onclick = () => {
 function setTheme(dark) {
     root.dataset.theme = dark ? 'dark' : 'light';
     $('#themeToggle i').className = dark ? 'fas fa-sun' : 'fas fa-moon';
-    $('meta[name=theme-color]').content = dark ? '#100e21' : '#fff4ed';
+    $('meta[name=theme-color]').content = dark ? '#060b0c' : '#f4faf8';
 }
 themeButton.onclick = () => {
     setTheme(root.dataset.theme !== 'dark');
     preference('theme', root.dataset.theme);
 };
 
-function toggleMenu(open) {
-    menu.ariaExpanded = open;
-    $('#navMenu').classList.toggle('open', open);
-    $('#navToggle i').className = open ? 'fas fa-xmark' : 'fas fa-bars';
-}
-menu.onclick = () => toggleMenu(menu.ariaExpanded !== 'true');
-document.addEventListener('click', event => {
-    if (!menu.contains(event.target)) toggleMenu(false);
-});
-document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') toggleMenu(false);
-    if (event.altKey && event.code === 'KeyL') {
-        event.preventDefault();
-        langButton.click();
-    }
-});
-
-function updateNavigation() {
-    const end = window.scrollY + innerHeight >= root.scrollHeight - 2;
-    const current = end ? links.length - 1 : sections.findLastIndex(el => el.getBoundingClientRect().top <= innerHeight * .32);
-    links.forEach((link, i) => link.classList.toggle('active', i === current));
-    $('#backToTop').hidden = scrollY < innerHeight * .75;
-}
-$('#backToTop').onclick = () => window.scrollTo(0, 0);
-window.addEventListener('scroll', updateNavigation, {passive:true});
-window.addEventListener('resize', updateNavigation);
-
-const clock = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Aden', hour:'2-digit', minute:'2-digit'});
-function tick() { $('time').textContent = clock.format(new Date()); }
-tick();
-setInterval(tick, 10000);
-$('#current-year').textContent = new Date().getFullYear();
 document.querySelectorAll('[data-skill]').forEach(card => {
     card.querySelector('.skill-bar').style.width = card.dataset.skill + '%';
 });
 setTheme(preference('theme') !== 'light');
 setLanguage(preference('preferred-language') === 'ar' ? 'ar' : 'en');
-updateNavigation();
-const audioButton = $('#audio');
-let audioContext, melody, beat = 0;
-function playNote() {
-    const notes = [50,57,64,69,66,64,57,61,47,54,61,66,69,66,61,54,43,50,57,62,66,62,57,50,45,52,59,64,61,59,52,57];
-    const t = audioContext.currentTime;
-    const tone = audioContext.createOscillator();
-    const volume = audioContext.createGain();
-    tone.frequency.value = 440 * 2 ** ((notes[beat++ % notes.length] - 69) / 12);
-    volume.gain.setValueAtTime(0,t);
-    volume.gain.linearRampToValueAtTime(.055,t+.08);
-    volume.gain.exponentialRampToValueAtTime(.0001,t+3);
-    tone.connect(volume).connect(audioContext.destination);
-    tone.start(t);
-    tone.stop(t+3);
-}
-audioButton.onclick = () => {
-    audioContext ??= new AudioContext();
-    if (melody) {
-        clearInterval(melody);
-        melody = null;
-        audioContext.suspend();
-    } else {
-        audioContext.resume();
-        playNote();
-        melody = setInterval(playNote, 480);
-    }
-    audioButton.ariaPressed = Boolean(melody);
-    $('#audio i').className = melody ? 'fas fa-volume-high' : 'fas fa-volume-xmark';
-};
 
 const filters = document.querySelectorAll('[data-filter]');
 filters.forEach(button => {
@@ -122,4 +56,54 @@ filters.forEach(button => {
             tech.closest('article').hidden = !tech.textContent.includes(button.dataset.filter);
         });
     };
+});
+
+
+const command = $('#command');
+const actions = {
+    ...Object.fromEntries(desktop.ids.map(id => [id, () => desktop.open(id)])),
+    'projects sql': () => {
+        $('[data-filter="SQL"]').click();
+        desktop.open('projects');
+    },
+    'edit': () => {
+        desktop.open('geometry');
+        if ($('#editor').hidden) $('#edit').click();
+    },
+    'theme': () => themeButton.click(),
+    'lang': () => langButton.click(),
+    'cv': () => $('.links [download]').click()
+};
+function execute(value) {
+    const key = value.trim().toLowerCase();
+    if (Object.hasOwn(actions, key)) {
+
+        if(key === 'projects') filters[0].click();
+        actions[key]();
+    } else {
+        $('#response').textContent = key === 'help' ? Object.keys(actions).join(' · ') :
+            (root.lang === 'ar' ? 'أمر غير معروف' : 'Unknown command');
+    }
+    command.value = '';
+}
+for (const key of Object.keys(actions)) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = key;
+    button.onclick = () => execute(key);
+    $('#commands').append(button);
+}
+$('#shell').onsubmit = event => {
+    event.preventDefault();
+    execute(command.value);
+};
+// Draw a small branch graph between the project icon and its repository number.
+document.querySelectorAll('.project-head').forEach((head, index) => {
+    const branch = 18 + index * 9;
+    const y = index % 2 ? 7 : 33;
+    head.querySelector('.project-index').insertAdjacentHTML('beforebegin',
+        '<svg viewBox="0 0 160 40" aria-hidden="true" stroke="currentColor" fill="var(--paper)">' +
+        '<path opacity=".45" fill="none" d="M0 20H160 M'+branch+' 20 Q'+(branch+8)+' '+y+' '+(branch+20)+' '+y+' H109 Q122 '+y+' 130 20"/>' +
+        [[branch,20],[branch+27,y],[108,y],[130,20]].map(([x,v]) =>
+            '<circle cx="'+x+'" cy="'+v+'" r="3.5"/>').join('') + '</svg>');
 });

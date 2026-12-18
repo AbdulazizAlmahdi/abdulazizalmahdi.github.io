@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Abdulaziz Almahdi — System Analyst & Full-Stack Developer. Designing, building and shipping innovative software solutions.">
-    <meta name="theme-color" content="#100e21">
+    <meta name="theme-color" content="#060b0c">
     <meta property="og:title" content="Abdulaziz Almahdi — System Analyst & Full-Stack Developer">
     <meta property="og:description" content="Empowering businesses through innovative software solutions.">
     <meta property="og:type" content="website">
@@ -14,66 +14,66 @@
     <link rel="stylesheet" href="css/all.min.css">
     <!-- Site styles -->
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/desktop.css">
 </head>
 <body>
 
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="container nav-container">
-            <a class="navbar-brand" href="#home">
-                <img src="assets/mark.svg" width="50" alt="">
-                <span class="brand-text" dir="ltr">almahdi<span>.dev</span></span>
-            </a>
-
-            <div class="nav-menu" id="navMenu">
-                <ul class="nav-list">
-                    <li><a class="nav-link active" href="#home" data-i18n="nav-home">Home</a></li>
-                    <li><a class="nav-link" href="#about" data-i18n="nav-about">About</a></li>
-                    <li><a class="nav-link" href="#skills" data-i18n="nav-skills">Skills</a></li>
-                    <li><a class="nav-link" href="#projects" data-i18n="nav-portfolio">Projects</a></li>
-                    <li><a class="nav-link" href="#contact" data-i18n="nav-contact">Contact</a></li>
-                </ul>
-            </div>
-            <div class="nav-actions">
-                <button id="languageToggle" aria-label="العربية"><i class="fas fa-globe"></i> <span>العربية</span></button>
-                <button id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
-                <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-controls="navMenu" aria-expanded="false"><i class="fas fa-bars"></i></button>
-            </div>
+    <img id="wallpaper" src="assets/images/orbit.webp" alt="">
+    <header id="bar">
+        <button id="start" aria-expanded="false"><img src="assets/mark.svg" width="26" alt="">MahdiOS</button>
+        <span id="activeApp"></span>
+        <div class="tray">
+            <button id="search"><i class="fas fa-magnifying-glass"></i></button>
+            <button id="languageToggle"><i class="fas fa-globe"></i> <span></span></button>
+            <button id="themeToggle"><i class="fas fa-sun"></i></button>
+            <button id="reveal"><i class="fas fa-desktop"></i></button>
+            <button id="full"><i class="fas fa-expand"></i></button>
+            <time dir="ltr"></time>
         </div>
-    </nav>
-
-    <main>
+    </header>
+    <aside id="clock"><strong dir="ltr"></strong><div id="date"></div><small><i class="fas fa-location-dot"></i> <span data-i18n="location"></span></small></aside>
+    <nav id="shortcuts"></nav>
+    <main id="desk">
     <section id="home">
-        <canvas id="view" aria-hidden="true"></canvas>
-        <div class="container hero">
+        <div class="welcome">
             <div class="intro">
-                <div class="availability"><span data-i18n="hero-eyebrow">Available for new opportunities</span></div>
+                <div class="availability"><span data-i18n="hero-eyebrow"></span></div>
                 <h1><span>Abdulaziz</span> <span>Almahdi</span></h1>
-                <h2 data-i18n="about-subtitle">System Analyst &amp; Full-Stack Developer</h2>
-                <p data-i18n="hero-description">I turn complex business requirements into clear, reliable software, from the first diagram to deployment.</p>
+                <h2 data-i18n="about-subtitle"></h2>
                 <div class="hero-actions">
-                    <a href="#projects" class="btn btn-primary"><span data-i18n="hero-portfolio">View My Work</span><i class="fas fa-arrow-right"></i></a>
-                    <a href="#contact" class="btn btn-ghost"><i class="fas fa-envelope"></i><span data-i18n="hero-contact">Contact Me</span></a>
+                    <a href="#projects" class="btn btn-primary"><i class="fas fa-folder-open"></i><span data-i18n="hero-portfolio"></span></a>
+                    <a href="#contact" class="btn btn-ghost"><i class="fas fa-envelope"></i><span data-i18n="hero-contact"></span></a>
                 </div>
             </div>
-            <div class="hero-foot">
-                <div class="links">
-                    <a href="https://github.com/AbdulazizAlmahdi" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/in/abdulaziz-almahdi" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                    <a href="assets/pdf/CV.pdf" download><i class="fas fa-arrow-down"></i> <span data-i18n="cv">Download CV</span></a>
-                </div>
-                <a href="#about" class="scroll"><i class="fas fa-arrow-down"></i> <span data-i18n="hero-scroll">Scroll</span></a>
-                <div class="controls" dir="ltr">
-                    <button id="audio" aria-pressed="false"><i class="fas fa-volume-xmark"></i></button>
-                    <button id="previous"><i class="fas fa-chevron-left"></i></button>
-                    <span id="scene" aria-live="polite"></span>
-                    <button id="next"><i class="fas fa-chevron-right"></i></button>
-                </div>
-                <div class="local"><i class="fas fa-location-dot"></i> <span data-i18n="location">Sana'a, Yemen</span> <time dir="ltr"></time></div>
+            <button id="preview" data-app="geometry"><canvas width="700" height="651"></canvas><span dir="ltr">geometry.js ↗</span></button>
+        </div>
+        <div class="home-status">
+            <div class="links">
+                <a href="https://github.com/AbdulazizAlmahdi" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/abdulaziz-almahdi" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="assets/pdf/CV.pdf" download><i class="fas fa-download"></i> <span data-i18n="cv"></span></a>
             </div>
+            <button class="terminal" data-app="console"><i class="fas fa-terminal"></i> <span data-i18n="terminal"></span> <kbd dir="ltr">Ctrl K</kbd></button>
         </div>
     </section>
-
+    <section id="geometry">
+            <div class="lab" dir="ltr">
+                <div class="lab-bar"><span><i class="fas fa-code"></i> geometry.js</span><button id="edit"><i class="fas fa-sliders"></i> <span data-i18n="edit">Edit code</span></button></div>
+                <canvas width="1000" height="930" id="view" aria-label="Interactive 3D knot"></canvas>
+                <div class="lab-bar">
+                    <button id="pause" aria-label="Pause"><i class="fas fa-pause"></i></button>
+                    <span class="hint"><i class="fas fa-arrows-rotate"></i> <span data-i18n="drag">Drag to rotate</span></span>
+                    <div class="pager"><button id="previous" aria-label="Previous"><i class="fas fa-chevron-left"></i></button><output id="scene"></output><button id="next" aria-label="Next"><i class="fas fa-chevron-right"></i></button></div>
+                </div>
+                <form id="editor" hidden>
+                    <button type="button" id="closeEdit" aria-label="Close">×</button>
+                    <label for="source" data-i18n="modify">Edit the numbers to change the shape</label>
+                    <textarea id="source" rows="4" spellcheck="false"></textarea>
+                    <output id="error"></output>
+                    <button class="btn btn-primary"><i class="fas fa-play"></i> <span data-i18n="run">Run</span></button>
+                </form>
+            </div>
+    </section>
     <!-- About Section -->
     <section id="about" class="section about-section">
         <div class="container">
@@ -471,33 +471,26 @@
         </div>
     </section>
 
+    <section id="console">
+        <form id="shell" dir="ltr">
+            <label for="command" dir="auto" data-i18n="prompt">Type a command or choose one below</label>
+            <div class="input-line"><strong>❯</strong><input id="command" autocomplete="off" placeholder="help" spellcheck="false"><button aria-label="Enter">↵</button></div>
+            <output id="response"></output>
+            <div id="commands"></div>
+        </form>
+    </section>
     </main>
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container footer-inner">
-            <div class="footer-brand">
-                <img src="assets/mark.svg" width="50" alt="">
-                <span data-i18n="name">Abdulaziz Almahdi</span>
-            </div>
-            <p class="footer-copy">
-                <span data-i18n="footerCopyright2">Copyright ©</span>
-                <span id="current-year"></span>
-                <span data-i18n="footerCopyright1">Abdulaziz Almahdi. All rights reserved.</span>
-            </p>
-            <div class="footer-built">
-                <span data-i18n="footer-built">Designed &amp; built with care</span>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Back to top -->
-    <button class="back-to-top" id="backToTop" aria-label="Back to top">
-        <i class="fas fa-arrow-up"></i>
-    </button>
-
+    <nav id="dock"></nav>
+    <dialog id="launcher">
+        <form method="dialog"><i class="fas fa-magnifying-glass"></i><input id="query" autocomplete="off" autofocus><button aria-label="Close">×</button></form>
+        <div id="results"></div>
+    </dialog>
     <!-- Scripts -->
     <script src="js/translations.js"></script>
-    <script src="js/landscape.js"></script>
+    <script src="js/kernel.js"></script>
+    <script src="js/desktop.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>
+
+

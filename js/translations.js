@@ -1,5 +1,12 @@
 const translations = {
     en: {
+        'edit': 'Edit code',
+        'drag': 'Drag to rotate',
+        'modify': 'Edit the numbers to change the shape',
+        'run': 'Run',
+        'terminal': 'Open terminal',
+        'prompt': 'Type a command or choose one below',
+
         'all-projects': 'All projects',
         'page-title': 'Abdulaziz Almahdi — System Analyst & Full-Stack Developer',
         'name': 'Abdulaziz Almahdi',
@@ -103,6 +110,13 @@ const translations = {
         'footer-built': 'Designed & built with care'
     },
     ar: {
+        'edit': 'عدّل الكود',
+        'drag': 'اسحب للتدوير',
+        'modify': 'غيّر الأرقام لتعديل المجسّم',
+        'run': 'تشغيل',
+        'terminal': 'افتح الطرفية',
+        'prompt': 'اكتب أمرًا أو اختر من القائمة',
+
         'all-projects': 'كل المشاريع',
         'page-title': 'عبدالعزيز المهدي — محلل نظم ومطور برمجيات',
         'name': 'عبدالعزيز المهدي',
