@@ -1,5 +1,16 @@
 const translations = {
     en: {
+        'skip': 'Skip',
+        'simulation': 'Local simulation',
+        'request': 'Request trace',
+        'client': 'Client interface',
+        'server': 'API server',
+        'database': 'Database',
+        'compose': 'New message',
+        'subject': 'Subject',
+        'message': 'Message',
+        'mail': 'Open email app',
+
         'edit': 'Edit code',
         'drag': 'Drag to rotate',
         'modify': 'Edit the numbers to change the shape',
@@ -110,6 +121,17 @@ const translations = {
         'footer-built': 'Designed & built with care'
     },
     ar: {
+        'skip': 'تخطّي',
+        'simulation': 'محاكاة محلية',
+        'request': 'رحلة الطلب',
+        'client': 'واجهة المستخدم',
+        'server': 'خادم التطبيق',
+        'database': 'قاعدة البيانات',
+        'compose': 'رسالة جديدة',
+        'subject': 'الموضوع',
+        'message': 'الرسالة',
+        'mail': 'فتح تطبيق البريد',
+
         'edit': 'عدّل الكود',
         'drag': 'اسحب للتدوير',
         'modify': 'غيّر الأرقام لتعديل المجسّم',

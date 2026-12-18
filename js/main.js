@@ -68,14 +68,21 @@ const actions = {
     },
     'edit': () => {
         desktop.open('geometry');
-        if ($('#editor').hidden) $('#edit').click();
+        $('#endpoint').select();
     },
+    'clear': () => $('#history').replaceChildren(),
+    'whoami': () => $('#response').textContent = translations[root.lang].name,
     'theme': () => themeButton.click(),
     'lang': () => langButton.click(),
     'cv': () => $('.links [download]').click()
 };
 function execute(value) {
     const key = value.trim().toLowerCase();
+    if (!key) return;
+    const row = document.createElement('div');
+    row.textContent = '❯ ' + value;
+    $('#history').append(row);
+    $('#response').textContent='';
     if (Object.hasOwn(actions, key)) {
 
         if(key === 'projects') filters[0].click();
@@ -84,6 +91,13 @@ function execute(value) {
         $('#response').textContent = key === 'help' ? Object.keys(actions).join(' · ') :
             (root.lang === 'ar' ? 'أمر غير معروف' : 'Unknown command');
     }
+    if ($('#response').textContent) {
+        const answer = document.createElement('p');
+        answer.textContent=$('#response').textContent;
+        $('#history').append(answer);
+        $('#response').textContent='';
+    }
+    $('#history').scrollTop=$('#history').scrollHeight;
     command.value = '';
 }
 for (const key of Object.keys(actions)) {

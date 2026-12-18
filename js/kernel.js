@@ -1,133 +1,160 @@
-const kernel = (() => {
-    const find = id => document.getElementById(id);
-    const canvas = find('view'), ctx = canvas.getContext('2d');
-    const editor = find('editor'), source = find('source');
-    const presets = [[2,3,0.64],[3,5,0.36],[1,6,0.42]];
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const {sin,cos,PI,hypot} = Math;
-    let index=0, yaw=-.24, pitch=.32, roll=-.46, visible=true, paused=reduced.matches;
-    let rings=[], pointer, last=0;
-    const ar = () => document.documentElement.lang==='ar';
-    function update() {
-        find('pause').ariaLabel=paused?(ar()?'تشغيل':'Play'):(ar()?'إيقاف مؤقت':'Pause');
-        find('pause').firstChild.className=paused?'fas fa-play':'fas fa-pause';
-        find('previous').ariaLabel=ar()?'السابق':'Previous';
-        find('next').ariaLabel=ar()?'التالي':'Next';
-        find('scene').textContent='0'+(index+1)+' / 03';
-        canvas.ariaLabel=ar()?'عقدة تفاعلية ثلاثية الأبعاد':'Interactive 3D knot';
+const kernel=(()=>{
+    const get=id=>document.getElementById(id);
+    const view=get('view'), preview=document.querySelector('#preview canvas');
+    const ctx=view.getContext('2d'), mini=preview.getContext('2d');
+    const buttons=[...get('layers').children];
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    const ar=()=>document.documentElement.lang==='ar';
+    const colors=['#6deaff','#b298ff','#47ffd3'];
+    const descriptions=[
+        ['The browser sends a GET request and displays the response.','يرسل المتصفح طلب GET ويعرض البيانات التي تعود إليه.'],
+        ['The server matches the requested path to a data source.','يحدّد الخادم مصدر البيانات المناسب للمسار المطلوب.'],
+        ['The selected records travel back through the API as JSON.','تعود السجلات المطلوبة عبر واجهة البرمجة بصيغة JSON.']
+    ];
+    let yaw=.72, tilt=.43, paused=reduced.matches, drag, selected=0, visible=false, phase=0, last=0;
+    let timer;
+    const {sin,cos}=Math;
+    function stroke(points,color,width=1,fill){
+        ctx.beginPath();
+        for(const [x,y] of points)ctx.lineTo(x,y);
+        if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
+        ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
     }
-
-    // Store the local normal and binormal for each ring of the tube.
-    function build() {
-        const [p,q,r]=presets[index];
-        const point=t=>[(2+cos(q*t))*cos(p*t),(2+cos(q*t))*sin(p*t),sin(q*t)*1.24];
-        rings=Array.from({length:180+p*42},(_,i)=>i);
-        rings=rings.map(i=>{
-            const t=i*2*PI/rings.length;
-            const [x,y,z]=point(t);
-            const [a,b,c]=point(t+.001);
-            const d=hypot(a-x,b-y,c-z), h=hypot(a-x,b-y);
-            const nx=(b-y)/h, ny=(x-a)/h;
-            return [x,y,z,r*nx,r*ny,-r*ny*(c-z)/d,r*nx*(c-z)/d,r*h/d];
-        });
-        source.value='const turns = '+p+';\nconst waves = '+q+';\nconst radius = '+r+';';
-        find('error').textContent='';
-        update();
+    function dot(x,y,r,color){
+        ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+    }
+    function draw(){
+        ctx.resetTransform();
+        ctx.clearRect(0,0,940,940);
+        const angle=yaw+.14*sin(phase*.45),a=cos(angle),b=sin(angle);
+        ctx.translate(470,450+sin(phase)*8);
+        ctx.lineJoin='round';ctx.lineCap='round';
+        const project=(x,z,y)=>[a*x-b*z,(b*x+a*z)*tilt+y];
+        const square=(r,y)=>[[-r,-r],[r,-r],[r,r],[-r,r]].map(([x,z])=>project(x,z,y));
+        const gap=223;
+        for(let i=2;i>=0;i--){
+            const y=(i-1)*gap, color=colors[i], lit=selected===i;
+            const corners=square(265,y);
+            if(i<2){
+                ctx.setLineDash([6,11]);
+                for(const [x,h] of square(206,y)){
+                    stroke([[x,h+35],[x,h+gap]],color+'a8',3);
+                    dot(x,h+40+(phase*.65%1)*(gap-40),6,'#e8ffff');
+                }
+                ctx.setLineDash([]);
+            }
+            ctx.shadowColor=color;ctx.shadowBlur=lit?32:14;
+            for(let k=0;k<4;k++){
+                const l=corners[k],r=corners[(k+1)%4];
+                if(l[0]<r[0])continue;
+                const panel=[l,r,[r[0],r[1]+43],[l[0],l[1]+43]];
+                stroke(panel,color,2,'#0b1a33');
+                ctx.shadowBlur=0;
+                stroke(panel,color,2,color+(l[0]>150?'38':'18'));
+                for(let j=1;j<20;j++){
+                    const x=l[0]+(r[0]-l[0])*j/20,h=l[1]+(r[1]-l[1])*j/20;
+                    if(j<5)dot(x,h+22,4,color);
+                    if(j>9)stroke([[x,h+13],[x,h+29]],color+'94',3);
+                }
+            }
+            ctx.shadowBlur=0;
+            const grad=ctx.createLinearGradient(-290,y-135,240,y+125);
+            grad.addColorStop(0,'#123059');grad.addColorStop(.48,'#091834');grad.addColorStop(1,'#152849');
+            stroke(corners,color,4,grad);
+            stroke(corners,color,3,color+(lit?'35':'14'));
+            stroke(square(245,y).concat([square(245,y)[0]]),color+'8a',2);
+            for(let side=0;side<4;side++){
+                const rot=(x,z)=>{
+                    for(let n=0;n<side;n++) [x,z]=[-z,x];
+                    return project(x,z,y);
+                };
+                for(let j=-4;j<=4;j++){
+                    const path=[rot(j*22,128),rot(j*22,154),rot(j*38,190),rot(j*38,221)];
+                    stroke(path,color+'79',2);
+                    dot(...path[3],3.8,color);
+                }
+            }
+            ctx.save();
+            ctx.translate(0,y);
+            ctx.rotate(-.08);
+            ctx.scale(1,.72);
+            ctx.shadowColor=color;ctx.shadowBlur=18;
+            ctx.fillStyle='#f0ffff';ctx.textAlign='center';ctx.textBaseline='middle';
+            ctx.font='bold 118px Consolas,monospace';
+            ctx.fillText(['</>','API','SQL'][i],0,0);
+            ctx.restore();
+        }
+        if(preview.offsetWidth){
+            mini.clearRect(0,0,700,651);
+            mini.drawImage(view,24,0,651,651);
+        }
+    }
+    function frame(now){
+        if(visible&&!get('boot').open&&!paused&&!drag&&now-last>40){
+            phase+=Math.min(now-last,70)*.001;
+            last=now;draw();
+        }
+        requestAnimationFrame(frame);
+    }
+    function highlight(i){
+        selected=i;
+        buttons.forEach((btn,j)=>btn.ariaPressed=i===j);
+        get('explain').textContent=descriptions[i][Number(ar())];
         draw();
     }
-
-    function draw() {
-        const dark=document.documentElement.dataset.theme==='dark';
-        const scale=445/(3+presets[index][2]);
-        const a=cos(yaw), b=sin(yaw), c=cos(pitch), d=sin(pitch), e=cos(roll), f=sin(roll);
-        function project(x,y,z) {
-            const u=x*a+z*b, w=z*a-x*b, v=y*c-w*d;
-            return [(u*e-v*f)*scale,(u*f+v*e)*scale,w*c+y*d];
-        }
-        ctx.clearRect(0,0,1000,930);
-        const projected=rings.map(([x,y,z,nx,ny,bx,by,bz],i)=>({
-            i, center:project(x,y,z), n:project(nx,ny,0), m:project(bx,by,bz)
-        }));
-        ctx.setTransform(1,0,0,1,500,465);
-        // Paint back to front, occluding far arcs with each successive slice.
-        for(const {center:[x,y,z],n,m,i} of projected.sort((l,r)=>l.center[2]-r.center[2])) {
-            const light=Math.min(1,Math.max(.08,.56+z*.26+.14*sin(i*.12)));
-            ctx.setTransform(n[0],n[1],m[0],m[1],500+x,465+y);
-            ctx.beginPath();
-            ctx.arc(0,0,1,0,2*PI);
-            ctx.resetTransform();
-            ctx.fillStyle=dark?'#061d1b':'#ddf9ef';
-            ctx.fill();
-            ctx.strokeStyle=dark?'rgba(77,255,185,'+light+')':'rgba(0,109,83,'+light+')';
-            ctx.lineWidth=i%10===0?3:1.55;
-            ctx.stroke();
-            ctx.fillStyle=dark?'#c4ffed':'#006549';
-            for(let k=0;k<16;k++){
-                const u=cos(k*PI/8),v=sin(k*PI/8);
-                if(n[2]*u+m[2]*v<0)continue;
-                ctx.fillRect(500+x+n[0]*u+m[0]*v,465+y+n[1]*u+m[1]*v,2,2);
-            }
-        }
-        if (preview.offsetWidth) {
-            previewContext.clearRect(0,0,700,651);
-            previewContext.drawImage(canvas,0,0,700,651);
-        }
+    function update(){
+        const arabic=ar();
+        get('run').ariaLabel=arabic?'تنفيذ الطلب':'Run request';
+        get('reset').ariaLabel=arabic?'إعادة ضبط العرض':'Reset view';
+        view.ariaLabel=arabic?'الواجهة والخادم وقاعدة البيانات':'Client, server and database';
+        updatePlayback();
+        highlight(selected);
+        get('payload').textContent='';
+        clearTimeout(timer);
     }
-    function animate(t) {
-        if(visible && !paused && !pointer && editor.hidden && t-last>=33){
-            roll+=Math.min(t-last,55)*.00012;
-            last=t;
-            draw();
-        }
-        requestAnimationFrame(animate);
+    function updatePlayback(){
+        const arabic=ar();
+        get('pause').firstChild.className=paused?'fas fa-play':'fas fa-pause';
+        get('pause').ariaLabel=paused?(arabic?'تشغيل':'Play'):(arabic?'إيقاف مؤقت':'Pause');
     }
-    const preview = document.querySelector('#preview canvas');
-    const previewContext = preview.getContext('2d');
-    const observer = new IntersectionObserver(() => {
-        visible = !!(preview.offsetWidth || canvas.offsetWidth);
+    function run(event){
+        event?.preventDefault();
+        clearTimeout(timer);
+        const path=get('endpoint').value.trim();
+        const records={
+            '/skills':[...document.querySelectorAll('.skill-name')].map(el=>el.textContent),
+            '/projects':[...document.querySelectorAll('.project-card:not(.project-card-cta) h3')].map(el=>el.textContent),
+            '/profile':{name:document.querySelector('h1').textContent.trim(),role:document.querySelector('.intro h2').textContent}
+        };
+        const ok=Object.hasOwn(records,path);
+        const steps=ok?[0,1,2,1,0]:[0,1,0];
+        let cursor=0;
+        function step(){
+            highlight(steps[cursor++]);
+            const tracing=cursor<steps.length;
+            get('payload').textContent=tracing?'GET '+path+' …':ok?'200 OK\n'+JSON.stringify(records[path],null,2):'404 Not Found\n/projects · /skills · /profile';
+            if(tracing)timer=setTimeout(step,380);
+        }
+        if(reduced.matches)cursor=steps.length-1;
+        step();
+    }
+    get('api').onsubmit=run;
+    get('pause').onclick=()=>{paused=!paused;updatePlayback()};
+    get('reset').onclick=()=>{yaw=.72;tilt=.43;phase=0;draw()};
+    buttons.forEach((btn,i)=>btn.onclick=()=>highlight(i));
+    view.onpointerdown=e=>{view.setPointerCapture(e.pointerId);drag=e};
+    view.onpointermove=e=>{
+        if(e.pointerId!==drag?.pointerId)return;
+        yaw+=(e.clientX-drag.clientX)*.012;
+        tilt=Math.max(.24,Math.min(.52,tilt+(e.clientY-drag.clientY)*.003));
+        drag=e;draw();
+    };
+    view.onlostpointercapture=()=>drag=null;
+    const observer=new IntersectionObserver(()=>{
+        visible=!!(view.offsetWidth||preview.offsetWidth);
         if(visible)draw();
     });
-    observer.observe(preview);
-    observer.observe(canvas);
-    new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-    canvas.onpointerdown=event=>{
-        canvas.setPointerCapture(event.pointerId);
-        pointer=event;
-    };
-    canvas.onpointermove=event=>{
-        if(pointer?.pointerId!==event.pointerId)return;
-        yaw+=(event.clientX-pointer.clientX)*.009;
-        pitch-=(event.clientY-pointer.clientY)*.009;
-        pointer=event;
-        draw();
-    };
-    canvas.onlostpointercapture=()=>pointer=null;
-    find('pause').onclick=()=>{paused=!paused;update()};
-    function change(step) {
-        index=(index+step+3)%3;
-        editor.hidden=true;
-        build();
-    }
-    find('previous').onclick=()=>change(-1);
-    find('next').onclick=()=>change(1);
-    find('edit').onclick=()=>{
-        editor.hidden=!editor.hidden;
-        if(!editor.hidden)source.focus();
-    };
-    find('closeEdit').onclick=()=>editor.hidden=true;
-    editor.onkeydown=event=>{if(event.key==='Escape')editor.hidden=true};
-    editor.onsubmit=event=>{
-        event.preventDefault();
-        const match=source.value.match(/^\s*const\s+turns\s*=\s*([1-5])\s*;\s*const\s+waves\s*=\s*([1-9])\s*;\s*const\s+radius\s*=\s*(0?\.\d+|1)\s*;?\s*$/);
-        if(!match || Number(match[3])<.1){
-            find('error').textContent='turns: 1–5 · waves: 1–9 · radius: 0.1–1';
-            return;
-        }
-        presets[index]=match.slice(1).map(Number);
-        editor.hidden=true;
-        build();
-    };
-    build();
-    requestAnimationFrame(animate);
+    observer.observe(view);observer.observe(preview);
+    requestAnimationFrame(frame);
     return {update};
 })();

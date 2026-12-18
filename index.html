@@ -15,10 +15,19 @@
     <!-- Site styles -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/desktop.css">
+    <link rel="stylesheet" href="css/system.css">
+    <link rel="stylesheet" href="css/settings.css">
 </head>
 <body>
+    <dialog id="boot" dir="ltr">
+        <div class="core"><img src="assets/mark.svg" alt=""></div>
+        <div class="osname">Mahdi<span>OS</span></div>
+        <div class="progress"><div></div></div>
+        <div class="bootlog"><span></span><output>0%</output></div>
+        <button id="skip" data-i18n="skip">Skip</button>
+    </dialog>
 
-    <img id="wallpaper" src="assets/images/orbit.webp" alt="">
+    <div id="wallpaper" data-wall="orbit" aria-hidden="true"></div>
     <header id="bar">
         <button id="start" aria-expanded="false"><img src="assets/mark.svg" width="26" alt="">MahdiOS</button>
         <span id="activeApp"></span>
@@ -26,6 +35,8 @@
             <button id="search"><i class="fas fa-magnifying-glass"></i></button>
             <button id="languageToggle"><i class="fas fa-globe"></i> <span></span></button>
             <button id="themeToggle"><i class="fas fa-sun"></i></button>
+            <button id="soundTray"><i class="fas fa-volume-xmark"></i></button>
+            <button id="restart"><i class="fas fa-power-off"></i></button>
             <button id="reveal"><i class="fas fa-desktop"></i></button>
             <button id="full"><i class="fas fa-expand"></i></button>
             <time dir="ltr"></time>
@@ -45,7 +56,7 @@
                     <a href="#contact" class="btn btn-ghost"><i class="fas fa-envelope"></i><span data-i18n="hero-contact"></span></a>
                 </div>
             </div>
-            <button id="preview" data-app="geometry"><canvas width="700" height="651"></canvas><span dir="ltr">geometry.js ↗</span></button>
+            <button id="preview" data-app="geometry"><canvas width="700" height="651"></canvas><span dir="ltr">stack.trace ↗</span></button>
         </div>
         <div class="home-status">
             <div class="links">
@@ -57,22 +68,29 @@
         </div>
     </section>
     <section id="geometry">
-            <div class="lab" dir="ltr">
-                <div class="lab-bar"><span><i class="fas fa-code"></i> geometry.js</span><button id="edit"><i class="fas fa-sliders"></i> <span data-i18n="edit">Edit code</span></button></div>
-                <canvas width="1000" height="930" id="view" aria-label="Interactive 3D knot"></canvas>
-                <div class="lab-bar">
-                    <button id="pause" aria-label="Pause"><i class="fas fa-pause"></i></button>
-                    <span class="hint"><i class="fas fa-arrows-rotate"></i> <span data-i18n="drag">Drag to rotate</span></span>
-                    <div class="pager"><button id="previous" aria-label="Previous"><i class="fas fa-chevron-left"></i></button><output id="scene"></output><button id="next" aria-label="Next"><i class="fas fa-chevron-right"></i></button></div>
-                </div>
-                <form id="editor" hidden>
-                    <button type="button" id="closeEdit" aria-label="Close">×</button>
-                    <label for="source" data-i18n="modify">Edit the numbers to change the shape</label>
-                    <textarea id="source" rows="4" spellcheck="false"></textarea>
-                    <output id="error"></output>
-                    <button class="btn btn-primary"><i class="fas fa-play"></i> <span data-i18n="run">Run</span></button>
-                </form>
+        <div class="stack-lab">
+            <div class="model-pane">
+                <canvas width="940" height="940" id="view"></canvas>
+                <div class="lab-bar"><button id="pause"><i class="fas fa-pause"></i></button><span data-i18n="drag"></span><button id="reset"><i class="fas fa-rotate-left"></i></button></div>
             </div>
+            <div class="inspector">
+                <small data-i18n="simulation"></small>
+                <h2 data-i18n="request"></h2>
+                <form id="api" dir="ltr">
+                    <label for="endpoint">GET</label>
+                    <input id="endpoint" value="/projects" list="routes" autocomplete="off">
+                    <datalist id="routes"><option value="/projects"><option value="/skills"><option value="/profile"></datalist>
+                    <button id="run"><i class="fas fa-play"></i></button>
+                </form>
+                <div id="layers">
+                    <button><i class="fas fa-laptop-code"></i> <span data-i18n="client"></span></button>
+                    <button><i class="fas fa-server"></i> <span data-i18n="server"></span></button>
+                    <button><i class="fas fa-database"></i> <span data-i18n="database"></span></button>
+                </div>
+                <p id="explain"></p>
+                <pre id="payload" dir="ltr" aria-live="polite"></pre>
+            </div>
+        </div>
     </section>
     <!-- About Section -->
     <section id="about" class="section about-section">
@@ -340,6 +358,7 @@
                 <button aria-pressed="false" data-filter="SQL">SQL</button>
                 <button aria-pressed="false" data-filter="JavaScript">JavaScript</button>
             </div>
+            <div class="explorer"><code>~/projects</code><button id="layout" aria-pressed="false"><i class="fas fa-list"></i></button></div>
             <div class="projects-grid">
                 <!-- Review Management System -->
                 <article class="project-card">
@@ -450,6 +469,12 @@
                     </div>
 
                     <div class="contact-right">
+                        <form id="compose">
+                            <h3 data-i18n="compose"></h3>
+                            <label><span data-i18n="subject"></span><input required maxlength="100"></label>
+                            <label><span data-i18n="message"></span><textarea required rows="5" maxlength="1000"></textarea></label>
+                            <button class="btn btn-primary"><i class="fas fa-paper-plane"></i> <span data-i18n="mail"></span></button>
+                        </form>
                         <div class="social-block">
                             <span class="social-block-label" data-i18n="contact-social">Find me on</span>
                             <div class="social-links-big">
@@ -473,13 +498,17 @@
 
     <section id="console">
         <form id="shell" dir="ltr">
+            <div class="term-head"><i class="fas fa-terminal"></i> MahdiOS Shell <span>~/portfolio</span></div>
+            <div id="history" role="log"></div>
             <label for="command" dir="auto" data-i18n="prompt">Type a command or choose one below</label>
             <div class="input-line"><strong>❯</strong><input id="command" autocomplete="off" placeholder="help" spellcheck="false"><button aria-label="Enter">↵</button></div>
             <output id="response"></output>
             <div id="commands"></div>
         </form>
     </section>
+    <section id="settings"></section>
     </main>
+    <div id="context" role="menu" hidden></div>
     <nav id="dock"></nav>
     <dialog id="launcher">
         <form method="dialog"><i class="fas fa-magnifying-glass"></i><input id="query" autocomplete="off" autofocus><button aria-label="Close">×</button></form>
@@ -490,6 +519,8 @@
     <script src="js/kernel.js"></script>
     <script src="js/desktop.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/system.js"></script>
 </body>
 </html>
 

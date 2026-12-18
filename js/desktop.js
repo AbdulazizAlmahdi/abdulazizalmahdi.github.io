@@ -7,8 +7,9 @@ const desktop = (() => {
         projects: ['Projects','المشاريع','folder','sky','~/projects'],
         skills: ['Skills','المهارات','code','amber','skills.json'],
         contact: ['Contact','تواصل معي','envelope','pink','mail'],
-        geometry: ['3D Lab','مختبر 3D','cube','aqua','geometry.js'],
-        console: ['Terminal','الطرفية','terminal','black','almahdi@os: ~']
+        geometry: ['Stack Lab','مختبر الأنظمة','cube','aqua','stack.trace'],
+        console: ['Terminal','الطرفية','terminal','black','almahdi@os: ~'],
+        settings: ['Settings','الإعدادات','gear','steel','System Settings']
     };
     const ids = Object.keys(apps);
     const mobile = matchMedia('(max-width: 740px)');
@@ -55,7 +56,7 @@ const desktop = (() => {
         };
         shortcut(id,dock);
         shortcut(id,get('results'));
-        if(['about','projects','skills','contact','console'].includes(id))shortcut(id,get('shortcuts'));
+        shortcut(id,get('shortcuts'));
     }
     const active=()=>desk.querySelector('.front');
     function sync(){
@@ -81,13 +82,38 @@ const desktop = (() => {
         win.style.left=Math.max(0,Math.min(x,desk.clientWidth-win.offsetWidth))+'px';
         win.style.top=Math.max(0,Math.min(y,desk.clientHeight-win.offsetHeight))+'px';
     }
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    const motions=new WeakMap();
+    function motion(win,frames,duration,done){
+        motions.get(win)?.cancel();
+        if(reduced.matches || document.body.classList.contains('still') || !win.offsetWidth){done?.();return}
+        const animation=win.animate(frames,{duration,easing:'cubic-bezier(.2,.78,.22,1)'});
+        motions.set(win,animation);
+        animation.onfinish=()=>{if(motions.get(win)===animation){motions.delete(win);done?.()}};
+    }
+    function dockPose(win){
+        const icon=dock.querySelector('[data-app="'+win.id+'"]').getBoundingClientRect();
+        const box=win.getBoundingClientRect();
+        return {opacity:0,transform:'translate('+(icon.x+icon.width/2-box.x-box.width/2)+'px,'+(icon.y-box.y-box.height/2)+'px) scale(.12,.07)'};
+    }
+    function signal(detail){
+        document.dispatchEvent(new CustomEvent('os-action',{detail}));
+    }
     function maximize(win){
+        signal('zoom');
+        motions.get(win)?.cancel();
+        const prev=win.getBoundingClientRect();
         win.classList.toggle('maximized');
         if(!win.classList.contains('maximized'))position(win,win.offsetLeft,win.offsetTop);
+        const box=win.getBoundingClientRect();
+        motion(win,[{transformOrigin:'0 0',transform:'translate('+(prev.x-box.x)+'px,'+(prev.y-box.y)+'px) scale('+prev.width/box.width+','+prev.height/box.height+')'},{transformOrigin:'0 0',transform:'none'}],280);
     }
     function open(id){
         if(!ids.includes(id))return;
         const win=get(id);
+        const appear=win.hidden||win.classList.contains('leaving')||!win.offsetWidth;
+        motions.get(win)?.cancel();
+        win.classList.remove('leaving');
         win.hidden=false;
         if(!win.dataset.running){
             win.dataset.running='1';
@@ -96,9 +122,20 @@ const desktop = (() => {
         }
         if(!mobile.matches && !win.classList.contains('maximized'))position(win,win.offsetLeft,win.offsetTop);
         focus(win);
+        if(appear)signal("open");
+        if(appear)motion(win,[dockPose(win),{opacity:1,transform:'scale(1.015)',offset:.82},{transform:'none',opacity:1}],360);
         (id==='console'?get('command'):win).focus({preventScroll:true});
     }
     function hide(win,close=false){
+        if(win.hidden||win.classList.contains('leaving'))return;
+        motions.get(win)?.cancel();
+        signal(close?'close':'min');
+        win.classList.add('leaving');
+        const end=close?{transform:'scale(.86,.015)',opacity:0}:dockPose(win);
+        motion(win,[{transform:'none',opacity:1},end],close?190:260,()=>finishHide(win,close));
+    }
+    function finishHide(win,close){
+        win.classList.remove('leaving');
         win.hidden=true;
         win.classList.remove('front');
         if(close){
@@ -108,8 +145,8 @@ const desktop = (() => {
             win.removeAttribute('style');
             win.querySelector('.content').scrollTop=0;
         }
-        const next=[...desk.querySelectorAll('.window:not([hidden])')].sort((a,b)=>b.style.zIndex-a.style.zIndex)[0];
-        if(next)focus(next);
+        const next=[...desk.querySelectorAll('.window:not([hidden]):not(.leaving)')].sort((a,b)=>b.style.zIndex-a.style.zIndex)[0];
+        if(next&&!active())focus(next);
         sync();
     }
     function resize(){
@@ -124,7 +161,7 @@ const desktop = (() => {
     function route(){
         const id=location.hash.slice(1);
         if(id==='desktop'){
-            for(const win of desk.querySelectorAll('.window:not([hidden])'))hide(win);
+            for(const win of desk.querySelectorAll('.window:not([hidden]):not(.leaving)'))hide(win);
         }else open(ids.includes(id)?id:'home');
     }
     document.addEventListener('click',e=>{
@@ -134,7 +171,7 @@ const desktop = (() => {
         if(!ids.includes(id))return;
         e.preventDefault();
         if(launcher.open)launcher.close();
-        if(dock.contains(button) && active()?.id===id)hide(get(id));
+        if(dock.contains(button) && active()?.id===id && !get(id).classList.contains('leaving'))hide(get(id));
         else open(id);
     });
     function launch(){
@@ -161,7 +198,7 @@ const desktop = (() => {
     let suspended=[];
     get('reveal').onclick=()=>{
         if(active()){
-            suspended=[...desk.querySelectorAll('.window:not([hidden])')].sort((a,b)=>a.style.zIndex-b.style.zIndex);
+            suspended=[...desk.querySelectorAll('.window:not([hidden]):not(.leaving)')].sort((a,b)=>a.style.zIndex-b.style.zIndex);
             for(const win of suspended) hide(win);
         } else if(suspended.length) {
             for(const win of suspended)open(win.id);
@@ -171,6 +208,7 @@ const desktop = (() => {
     get('full').hidden=!document.fullscreenEnabled;
     get('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
     document.addEventListener('keydown',e=>{
+        if(get('boot').open || !get('context').hidden)return;
         if((e.ctrlKey||e.metaKey)&&e.code==='KeyK'){
             e.preventDefault();
             launcher.close();
@@ -185,6 +223,7 @@ const desktop = (() => {
         get('date').textContent=now.toLocaleDateString(lang?'ar-YE':'en-US',{timeZone,weekday:'long',month:'short',day:'numeric'});
     }
     function translate(arabic){
+        get('restart').title=get('restart').ariaLabel=arabic?'إعادة عرض الإقلاع':'Replay startup';
         lang=Number(arabic);
         for(const button of document.querySelectorAll('[data-app]')){
             const name=apps[button.dataset.app][lang];
@@ -209,5 +248,5 @@ const desktop = (() => {
     window.addEventListener('hashchange',route);
     setInterval(tick,10000);
     route();
-    return {open,ids,translate};
+    return {open,ids,translate,hide,maximize};
 })();
